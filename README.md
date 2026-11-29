@@ -4,7 +4,7 @@
 
 I build multi-agent LLM systems, and study whether they actually know what they're saying.
 
-- **Research collaborator** with Oak Ridge National Laboratory
+- **Graduate student** at the University of Washington, and collaborator with Oak Ridge National Laboratory
 - **120M+ profile** retrieval shipped to production
 - **10 peer-reviewed papers**, 3 shared-task wins · ACM SIGHPC student travel grant, SC 2026
 
