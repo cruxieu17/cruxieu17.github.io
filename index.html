@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kartik Shinde · Research Engineer</title>
+<meta name="description" content="Kartik Shinde — M.S. candidate in AI at the University of Washington and research engineer building multi-agent LLM systems that check their own work. Agentic systems, interpretability, retrieval. 10 papers, 3 shared-task wins.">
+<meta property="og:title" content="Kartik Shinde · Research Engineer">
+<meta property="og:description" content="Don't take my word for it: cross-examine any claim about me with a team of agents, see what a model actually reads, and watch one agent vs a team.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23121214'/%3E%3Cpath d='M9 22V10h3v5l5-5h4l-6 6 6 6h-4l-5-5v5z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400;1,6..72,500&family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a research journal with working figures — quiet, exact, confident
+   IDEA: every claim on the page carries its evidence; the reader can cross-examine it
+   PICTURE: live figures — a claim under cross-examination by agents, a real tokenizer, a solo-vs-team run
+   COLOUR and TYPE: white paper, ink, one cobalt accent; Newsreader display serif + Geist; Geist Mono for traces and token ids
+   LAYOUT: serif headline over a full-width working figure; then figures with captions, like a paper */
+:root{color-scheme:light dark;--bg:light-dark(#fcfcfb,#0d0e11);--panel:light-dark(#f4f4f2,#15171b);--sunk:light-dark(#ebebe8,#1c1e23);--ink:light-dark(#121214,#ececef);--mute:light-dark(#5f6068,#9a9ca5);--rule:light-dark(#e2e2de,#26282e);--acc:light-dark(#2b44ff,#8a9bff);--accs:light-dark(#e9ecff,#1b2142);--warn:light-dark(#b4232a,#ff8a8f);--warns:light-dark(#fdecec,#3a1719);--mid:light-dark(#8a5a00,#f2c46d);--mids:light-dark(#fbf1dc,#33280f);
+--t1:light-dark(#dfe5ff,#26305c);--t2:light-dark(#fde2d9,#4d2a20);--t3:light-dark(#dcf1e6,#1d3b2c);--t4:light-dark(#f3e3fb,#3a2447);--t5:light-dark(#fbf0cc,#3d3415)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Geist,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-underline-offset:3px}
+.band{padding:clamp(48px,6vw,104px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.serif{font-family:Newsreader,Georgia,serif}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+h1,h2,h3{margin:0;font-weight:400;text-wrap:balance}
+h1{font:400 clamp(40px,5.6vw,68px)/1.04 Newsreader,Georgia,serif;letter-spacing:-.02em}
+h2{font:400 clamp(32px,3.8vw,48px)/1.08 Newsreader,Georgia,serif;letter-spacing:-.015em}
+h3{font:500 18px/1.3 Geist,sans-serif}
+p{margin:0}
+.lede{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:64ch}
+.small{font-size:13px;color:var(--mute)}
+.kicker{font-size:15px;color:var(--mute);margin-bottom:18px}
+.kicker b{color:var(--ink);font-weight:600}
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 86%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--rule)}
+nav .wrap{display:flex;align-items:center;gap:22px;padding:13px max(5vw,16px);flex-wrap:wrap}
+nav .me{font:500 20px Newsreader,serif;margin-right:auto;text-decoration:none}
+nav a.l{text-decoration:none;color:var(--mute);font-size:15px}
+nav a.l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 18px;border-radius:10px;background:var(--ink);color:var(--bg);text-decoration:none;border:1px solid var(--ink);font:500 15px Geist,sans-serif;cursor:pointer;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--rule)}
+.btn:hover{background:var(--acc);border-color:var(--acc);color:#fff}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{border:1px solid var(--rule);border-radius:999px;padding:0 14px;min-height:36px;font:14px Geist,sans-serif;color:var(--mute);background:var(--bg);cursor:pointer}
+.chip:hover,.chip[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.fig{border:1px solid var(--rule);border-radius:16px;background:var(--panel);overflow:hidden}
+.cap{display:flex;gap:10px;margin-top:14px;font-size:14px;color:var(--mute);max-width:90ch}
+.cap b{color:var(--ink);font-weight:600;white-space:nowrap;flex:none}
+.sec-h{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,64px);align-items:end;margin-bottom:clamp(24px,3vw,40px)}
+/* hero */
+.hero h1 .cl{cursor:pointer;text-decoration:underline;text-decoration-color:var(--acc);text-decoration-thickness:2px;text-underline-offset:.12em}
+.hero h1 .cl:hover,.hero h1 .cl.on{color:var(--acc)}
+.hero .name{font:500 clamp(22px,2.2vw,28px)/1.2 Newsreader,serif;margin-bottom:18px;letter-spacing:-.01em;display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px}
+.hero .name span{font:15px Geist,sans-serif;color:var(--mute);letter-spacing:0}
+.hero h1{max-width:20ch;font-size:clamp(40px,5.8vw,74px)}
+.hero h1 em{font-style:italic}
+.proof{list-style:none;margin:30px 0 0;padding:18px 0 0;border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:980px}
+.proof li{font-size:16px;color:var(--mute);line-height:1.45}
+.proof b{display:block;font:400 clamp(24px,2.4vw,30px)/1.15 Newsreader,serif;color:var(--ink);margin-bottom:2px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.hero .lede{margin-top:20px}
+.check{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:clamp(28px,4vw,44px)}
+.check>div{padding:clamp(18px,2.4vw,28px)}
+.check>div+div{border-left:1px solid var(--rule);background:var(--bg)}
+.claim{display:flex;align-items:stretch;border:1px solid var(--ink);border-radius:12px;background:var(--bg);overflow:hidden}
+.claim span{display:flex;align-items:center;padding:0 4px 0 14px;font:500 17px Newsreader,serif;white-space:nowrap}
+.claim input{flex:1;border:0;background:transparent;color:var(--ink);font:17px Geist,sans-serif;padding:0 8px;min-height:52px}
+.claim input:focus{outline:none}
+.claim:focus-within{outline:2px solid var(--acc);outline-offset:2px}
+.claim button{border:0;border-left:1px solid var(--ink);background:var(--ink);color:var(--bg);font:500 15px Geist,sans-serif;padding:0 18px;cursor:pointer}
+.check .chips{margin:12px 0 0}
+.verdict{margin-top:22px;min-height:210px}
+.vtag{display:inline-flex;align-items:center;gap:8px;font:500 12px "Geist Mono",monospace;padding:4px 10px;border-radius:6px;letter-spacing:.02em}
+.vtag.ok{background:var(--accs);color:var(--acc)}.vtag.mid{background:var(--mids);color:var(--mid)}.vtag.no{background:var(--warns);color:var(--warn)}
+.vtext{font:400 clamp(21px,2vw,25px)/1.3 Newsreader,serif;margin:12px 0 0}
+.quote{margin-top:14px;padding-left:14px;border-left:2px solid var(--acc);font-size:15px;color:var(--mute)}
+.quote cite{display:block;font:12px "Geist Mono",monospace;font-style:normal;color:var(--acc);margin-top:4px}
+.scale{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;margin-top:20px}
+.scale div{font-size:12px;color:var(--mute);border-top:3px solid var(--rule);padding-top:6px;transition:border-color .3s,color .3s}
+.scale div.on{color:var(--ink);border-color:var(--ink)}
+.trace h3{display:flex;justify-content:space-between;gap:8px;align-items:baseline;margin-bottom:12px}
+.acts{display:grid;gap:0}
+.act{display:grid;grid-template-columns:94px minmax(0,1fr);gap:12px;padding:11px 0;border-top:1px solid var(--rule);animation:in .35s ease both}
+.act:first-child{border-top:0}
+.act .who{font:500 13px Geist,sans-serif}
+.act .who small{display:block;font:500 11px "Geist Mono",monospace;color:var(--acc);margin-top:2px}
+.act .who small.w{color:var(--warn)}.act .who small.m{color:var(--mid)}
+.act p{font-size:14px;line-height:1.5}
+.act code{font:12.5px "Geist Mono",monospace;background:var(--sunk);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+.act .miss{background:var(--warns);color:var(--warn)}
+@keyframes in{from{opacity:0;transform:translateY(5px)}}
+.empty{color:var(--mute);font-size:15px}
+/* jd */
+
+.hero h1{max-width:20ch;font-size:clamp(40px,5.8vw,74px)}
+.hero h1 em{font-style:italic}
+.proof{list-style:none;margin:30px 0 0;padding:18px 0 0;border-top:1px solid var(--ink);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;max-width:980px}
+.proof li{font-size:16px;color:var(--mute);line-height:1.45}
+.proof b{display:block;font:400 clamp(24px,2.4vw,30px)/1.15 Newsreader,serif;color:var(--ink);margin-bottom:2px}
+.cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:30px}
+.jd{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);margin-top:clamp(26px,3.5vw,40px)}
+.jd>div{padding:clamp(18px,2.2vw,26px)}
+.jdout{border-left:1px solid var(--rule);background:var(--bg)}
+#jdText{width:100%;min-height:330px;margin-top:12px;resize:vertical;border:1px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);font:14px/1.6 Geist,sans-serif;padding:12px 14px}
+.jdbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.pipe{list-style:none;margin:18px 0 0;padding:0;display:grid;gap:0;border-top:1px solid var(--rule)}
+.pipe li{display:grid;grid-template-columns:92px minmax(0,1fr);gap:10px;padding:8px 0;border-bottom:1px solid var(--rule);font-size:13px;color:var(--mute);transition:color .25s}
+.pipe li b{font-weight:500}
+.pipe li.on{color:var(--ink)}.pipe li.on b{color:var(--acc)}
+.fit{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;align-items:end;padding-bottom:16px;border-bottom:1px solid var(--ink);min-height:96px}
+.fit .big{font:400 clamp(48px,5.4vw,68px)/.9 Newsreader,serif;letter-spacing:-.02em;white-space:nowrap}
+.fit .big small{font-size:.42em;color:var(--mute);margin-left:2px}
+.fit .meter{height:8px;border-radius:4px;background:var(--sunk);overflow:hidden;display:flex;margin-bottom:8px}
+.fit .meter i{display:block;height:100%}
+.fit .counts{font:13px "Geist Mono",monospace;color:var(--mute)}
+.fit .sum{grid-column:1/-1;font:400 18px/1.45 Newsreader,serif;margin-top:8px}
+.fit .sum b{font-weight:500}
+.reqs{display:grid}
+.rq{display:grid;grid-template-columns:28px minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid var(--rule);animation:in .3s ease both}
+.rq .ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:600 12px "Geist Mono",monospace;margin-top:1px}
+.rq.ok .ic{background:var(--accs);color:var(--acc)}.rq.mid .ic{background:var(--mids);color:var(--mid)}.rq.no .ic{background:var(--warns);color:var(--warn)}.rq.na .ic{background:var(--sunk);color:var(--mute)}
+.rq .req{font-size:14px;color:var(--mute);line-height:1.45}
+.rq .req .tag{margin-left:6px;font-size:11px}
+.rq .rc{font-size:15px;line-height:1.45;margin-top:3px}
+.rq.no .rc{color:var(--warn)}.rq.na .rc{color:var(--mute)}
+.rq .src{font:11.5px "Geist Mono",monospace;color:var(--acc);margin-top:3px}
+.tally{display:flex;gap:22px;flex-wrap:wrap;margin-top:14px;font:13px "Geist Mono",monospace;color:var(--mute)}
+.tally b{color:var(--ink);font-weight:500}
+.vc{display:block;font:12px "Geist Mono",monospace;color:var(--acc);margin-top:6px;font-style:normal}
+/* tokens */
+.tk{padding:clamp(18px,2.4vw,28px)}
+.tk textarea{width:100%;min-height:76px;resize:vertical;border:1px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);font:18px/1.5 Geist,sans-serif;padding:12px 14px}
+.tk .chips{margin-top:10px}
+.lane{margin-top:22px}
+.lane .hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:8px}
+.lane .hd b{font-weight:500}
+.lane .hd span{font:13px "Geist Mono",monospace;color:var(--mute)}
+.lane .hd span em{font-style:normal;color:var(--ink);font-weight:500}
+.toks{display:flex;flex-wrap:wrap;gap:3px;line-height:1}
+.tok{display:inline-flex;flex-direction:column;align-items:flex-start;padding:5px 6px 4px;border-radius:5px;font:16px Geist,sans-serif;white-space:pre}
+.tok small{font:10px "Geist Mono",monospace;color:var(--mute);margin-top:3px}
+.tok.b{font:12px "Geist Mono",monospace;color:var(--mute)}
+.c0{background:var(--t1)}.c1{background:var(--t2)}.c2{background:var(--t3)}.c3{background:var(--t4)}.c4{background:var(--t5)}
+.tax{margin-top:28px;border-top:1px solid var(--ink)}
+.trow{display:grid;grid-template-columns:110px minmax(0,1fr) 250px;gap:16px;align-items:center;padding:10px 0;border-bottom:1px solid var(--rule);font-size:14px}
+.trow .bars{display:grid;gap:4px}
+.trow .bar{height:8px;border-radius:4px;background:var(--mute);opacity:.45}
+.trow .bar.n{background:var(--acc);opacity:1}
+.trow .num{font:13px "Geist Mono",monospace;text-align:right;white-space:nowrap}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:13px;color:var(--mute);margin-top:10px}
+.legend i{display:inline-block;width:14px;height:8px;border-radius:3px;margin-right:6px;vertical-align:middle}
+/* team */
+.team{display:grid;grid-template-columns:300px minmax(0,1fr)}
+.team>div{padding:clamp(18px,2.4vw,26px)}
+.team>div+div{border-left:1px solid var(--rule);background:var(--bg)}
+.arch{display:grid;gap:8px;margin:10px 0 18px}
+.arch button{text-align:left;border:1px solid var(--rule);border-radius:12px;background:var(--bg);color:var(--ink);padding:12px 14px;cursor:pointer;font:500 15px Geist,sans-serif}
+.arch button small{display:block;font-weight:400;font-size:13px;color:var(--mute);margin-top:2px;line-height:1.4}
+.arch button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.qs{display:grid;gap:6px}
+.qs label{display:grid;grid-template-columns:20px minmax(0,1fr);gap:4px 8px;font-size:15px;cursor:pointer;padding:6px 0}.qs label .small{grid-column:2}
+.qs input{accent-color:var(--acc);margin:5px 0 0;width:16px;height:16px}
+.chat{height:400px;overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+.msg{max-width:88%;padding:9px 12px;border-radius:12px;background:var(--panel);font-size:14px;line-height:1.45;animation:in .3s ease both;border:1px solid var(--rule)}
+.msg b{display:block;font:500 11px "Geist Mono",monospace;color:var(--mute);margin-bottom:2px}
+.msg.user{align-self:flex-end;background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.msg.user b{color:color-mix(in srgb,var(--bg) 70%,var(--ink))}
+.msg .act{all:unset;font:500 11px "Geist Mono",monospace;color:var(--acc);margin-right:6px}
+.msg.fab{border-color:var(--warn)}
+.msg.fab .flag{color:var(--warn);font-size:12px;display:block;margin-top:4px}
+.score{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;margin-top:16px;border-top:1px solid var(--ink)}
+.score div{padding:12px 12px 0 0}
+.score b{display:block;font:400 clamp(28px,3vw,38px)/1.1 Newsreader,serif}
+.score span{font-size:12px;color:var(--mute)}
+.score .bad b{color:var(--warn)}
+details{margin-top:14px}
+summary{cursor:pointer;font-size:14px;color:var(--mute);min-height:32px}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font:12.5px "Geist Mono",monospace}
+th,td{padding:4px 10px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{color:var(--mute);font-weight:500}
+/* work, papers */
+.facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--ink);margin-bottom:clamp(28px,4vw,44px)}
+.facts div{padding:16px 16px 0 0}
+.facts b{display:block;font:400 clamp(32px,3.4vw,46px)/1 Newsreader,serif}
+.facts p{font-size:14px;color:var(--mute);margin-top:6px}
+.row{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);gap:clamp(16px,4vw,64px);padding:clamp(20px,3vw,30px) 0;border-top:1px solid var(--rule)}
+.row .co{font:400 26px Newsreader,serif}
+.row ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.row li{padding-left:20px;position:relative}
+.row li::before{content:"";position:absolute;left:0;top:.75em;width:9px;height:1px;background:var(--acc)}
+.row li b{font-weight:600}
+.pub{display:grid;grid-template-columns:130px minmax(0,1fr) auto;gap:6px 24px;padding:15px 0;border-top:1px solid var(--rule);align-items:baseline}
+.pub .v{font-size:14px;color:var(--mute)}
+.pub .t{font:400 19px/1.35 Newsreader,serif}
+.pub .t small{display:block;font:14px Geist,sans-serif;color:var(--mute);margin-top:3px}
+.tag{font-size:12px;font-weight:500;padding:2px 9px;border-radius:999px;background:var(--accs);color:var(--acc);white-space:nowrap}
+.tag.n{background:transparent;border:1px solid var(--rule);color:var(--mute)}
+.contact{border-top:1px solid var(--ink)}
+.now{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:30px}
+.now b{font-weight:600;display:block;margin-bottom:4px}
+.now p{color:var(--mute);font-size:15px}
+.edu{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.edu span{display:block;font-size:15px}
+.edu small{display:block;font-size:14px;color:var(--mute)}
+.links{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+footer{padding:24px max(5vw,16px);font-size:13px;color:var(--mute);border-top:1px solid var(--rule)}
+@media(max-width:960px){.jd,.check,.team,.sec-h{grid-template-columns:minmax(0,1fr)}.check>div+div,.team>div+div,.jdout{border-left:0;border-top:1px solid var(--rule)}nav a.opt{display:none}.facts{grid-template-columns:repeat(2,minmax(0,1fr))}.now{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.proof{grid-template-columns:minmax(0,1fr);gap:12px}#jdText{min-height:220px}nav a.l{display:none}.row,.pub{grid-template-columns:minmax(0,1fr)}.trow{grid-template-columns:90px minmax(0,1fr)}.trow .num{grid-column:1/-1;text-align:left}.score{grid-template-columns:repeat(2,minmax(0,1fr))}.claim{flex-wrap:wrap}.claim input{min-width:60%}.claim button{width:100%;min-height:44px;border-left:0;border-top:1px solid var(--ink)}.act{grid-template-columns:minmax(0,1fr);gap:2px}.chat{height:360px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.act,.msg{animation:none}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+  <a class="me" href="#top">Kartik Shinde</a>
+  <a class="l" href="#hire">Match a role</a>
+  <a class="l opt" href="#lie">Make it lie</a>
+  <a class="l opt" href="#tokens">What models read</a>
+  <a class="l opt" href="#team">One agent or a team</a>
+  <a class="l" href="#work">Work</a>
+  <a class="l opt" href="#papers">Papers</a>
+  <a class="btn" href="#contact">Contact</a>
+</div></nav>
+
+<header class="band hero" id="top" style="padding-top:clamp(56px,8vw,128px);padding-bottom:clamp(56px,7vw,112px)"><div class="wrap">
+  <p class="name">Kartik Shinde<span>M.S. Candidate, Artificial Intelligence · University of Washington</span></p>
+  <h1>I build multi-agent LLM systems, and study whether they <em>actually know what they’re saying.</em></h1>
+  <ul class="proof">
+    <li><b>Research Engineer</b> with Oak Ridge National Laboratory</li>
+    <li><b>120M+ profile</b> retrieval shipped to production</li>
+    <li><b>10 papers</b> and 3 shared-task wins</li>
+  </ul>
+  <div class="cta"><a class="btn" href="#hire">Check me against your role</a><a class="btn ghost" href="https://drive.google.com/file/d/1eWymXtN1Jo58Vz8A98tLo-Le9badEl51/view?usp=sharing">Résumé</a><a class="btn ghost" href="#contact">Contact</a></div>
+</div></header>
+
+<section class="band" id="hire" style="padding-top:0"><div class="wrap">
+  <div class="sec-h">
+    <h2>Hiring? Check me against your role.</h2>
+    <p class="lede">Paste a job description. Five agents split it into requirements and check each one against my record — receipts where I fit, plain answers where I don’t.</p>
+  </div>
+  <div class="fig jd">
+    <div class="jdin">
+      <div class="chips" id="jdSamples" role="group" aria-label="Sample job descriptions"></div>
+      <textarea id="jdText" aria-label="Job description" spellcheck="false"></textarea>
+      <div class="jdbar"><button class="btn" id="jdGo">Match against my record</button><button class="btn ghost" id="jdClear" type="button">Clear</button></div>
+      <ol class="pipe" id="pipe"></ol>
+    </div>
+    <div class="jdout" aria-live="polite">
+      <div class="fit" id="fit"></div>
+      <div class="reqs" id="reqs"></div>
+    </div>
+  </div>
+  <p class="cap"><b>Fig. 1</b><span>A parser splits the posting into requirements; a normalizer maps their wording onto canonical skills (the approach I used to normalize skills across 120M profiles at SproutsAI); a matcher attaches evidence; a skeptic states gaps, years and degrees plainly; a writer scores fit, weighting “nice to have” lines at half. The three samples are illustrative postings written for this page.</span></p>
+</div></section>
+
+<section class="band" id="lie" style="padding-top:0"><div class="wrap">
+  <div class="sec-h">
+    <h2>Try to make it lie.</h2>
+    <p class="lede">Same agents, other direction. Type a claim about me — true, inflated or invented — and see whether it gets through. Judgment words like “world-class” are set aside, and a name only counts if it’s really on record.</p>
+  </div>
+  <div class="fig check">
+    <div>
+      <form class="claim" id="cf"><span>Kartik</span><input id="ci" autocomplete="off" aria-label="Claim about Kartik" placeholder="has a PhD from Stanford"><button type="submit">Check</button></form>
+      <div class="chips" id="sugg"></div>
+      <div class="verdict" id="verdict" aria-live="polite"></div>
+    </div>
+    <div class="trace">
+      <h3>Agent trace <span class="small">5 agents · typed messages</span></h3>
+      <div class="acts" id="acts"><p class="empty">Each agent’s message will appear here as it reasons.</p></div>
+    </div>
+  </div>
+  <div class="tally" id="tally"></div>
+  <p class="cap"><b>Fig. 2</b><span>Deterministic agents in your browser: BM25 retrieval over 28 passages from my record, a coverage check per word, and a skeptic that won’t verify judgment words. Nothing is generated, so nothing can be made up.</span></p>
+</div></section>
+
+<section class="band" id="tokens" style="padding-top:0"><div class="wrap">
+  <div class="sec-h">
+    <h2>What the model actually reads.</h2>
+    <p class="lede">Models never see words, only numbered pieces of them. And the pieces aren’t fair: the same sentence can cost several times more in Hindi than in English, which means higher price, less context and slower answers.</p>
+  </div>
+  <div class="fig tk">
+    <textarea id="tin" aria-label="Text to tokenize">Kartik builds agents that check their own work.</textarea>
+    <div class="chips" id="presets"></div>
+    <div class="lane"><div class="hd"><b>GPT-2 · 2019 · 50k-piece vocabulary</b><span id="h2c"></span></div><div class="toks" id="t2"></div></div>
+    <div class="lane"><div class="hd"><b>GPT-4o · 2024 · 200k-piece vocabulary</b><span id="h4c"></span></div><div class="toks" id="t4"></div></div>
+    <div class="tax" id="tax"></div>
+    <div class="legend"><span><i style="background:var(--mute);opacity:.45"></i>GPT-2 tokens</span><span><i style="background:var(--acc)"></i>GPT-4o tokens</span><span>Grey boxes are raw byte fragments: pieces that aren’t even whole characters.</span></div>
+  </div>
+  <p class="cap"><b>Fig. 3</b><span>Real tokenizers (OpenAI’s GPT-2 and o200k vocabularies) running locally. The language comparison translates the same sentence and counts live.</span></p>
+</div></section>
+
+<section class="band" id="team" style="padding-top:0"><div class="wrap">
+  <div class="sec-h">
+    <h2>One agent, or a team?</h2>
+    <p class="lede">Ask a question a database can only half-answer. A lone agent fills the gaps with confident guesses. A team catches them — but only if agents speak a protocol, not prose. This is the finding behind my SC 2026 paper, re-enacted on a real table.</p>
+  </div>
+  <div class="fig team">
+    <div>
+      <p class="small">1 · Ask</p>
+      <div class="qs" id="qs"></div>
+      <p class="small" style="margin-top:18px">2 · Choose who answers</p>
+      <div class="arch" id="arch"></div>
+      <button class="btn" id="run" style="width:100%">Run</button>
+      <details><summary>See the 30-job table they query. It has no temperature, power, I/O or user columns.</summary><div class="scroll" id="tbl"></div></details>
+    </div>
+    <div>
+      <div class="chat" id="chat" aria-live="off"><p class="empty">Pick a question and a setup, then press Run.</p></div>
+      <div class="score" id="score"></div>
+    </div>
+  </div>
+  <p class="cap"><b>Fig. 4</b><span>Scripted agents, real arithmetic. In the paper, with LLM agents on 55 queries over Fugaku supercomputer telemetry, a single agent recalled the most facts (84.9%) but fabricated; typed peer messaging refused unanswerables 92.0% of the time at matched recall.</span></p>
+</div></section>
+
+<section class="band" id="work" style="padding-top:0"><div class="wrap">
+  <div class="sec-h">
+    <h2>Work.</h2>
+    <p class="lede">Three years owning ML systems end to end at AI startups, then research with Oak Ridge National Laboratory. I design each component for the metric it has to move.</p>
+  </div>
+  <div class="facts">
+    <div><b>120M+</b><p>profiles searchable through retrieval I built</p></div>
+    <div><b>34%</b><p>more queries resolved after I re-architected a copilot’s routing</p></div>
+    <div><b>10</b><p>peer-reviewed papers, including SC 2026</p></div>
+    <div><b>3</b><p>shared-task wins, and a COLING 2022 spotlight talk</p></div>
+  </div>
+  <div class="row">
+    <div><div class="co">Predii × ORNL</div><p class="small">Research Engineer</p></div>
+    <ul>
+      <li>Lead research on <b>decentralized multi-agent systems</b> over supercomputer telemetry: agents exchange typed acts — assert, qualify, contest, withhold — on a shared log, with no orchestrator. Co-first author of <em>Recall Is Not Honesty</em>, accepted at SC 2026; the decentralized system itself is being written up now.</li>
+      <li>Studying whether a model’s confidence is <b>earned by the evidence</b> (stance fidelity) across 25M production jobs, and causal failure prognosis with PCMCI+ and Hawkes processes.</li>
+      <li>Designing a reusable agent chassis on Microsoft Agent Framework, where an Architect agent generates only the problem-specific agents.</li>
+    </ul>
+  </div>
+  <div class="row">
+    <div><div class="co">SproutsAI</div><p class="small">ML &amp; Backend Engineer · from late 2024</p></div>
+    <ul>
+      <li>Built the backbone of <b>auto-sourcing over 120M+ profiles</b>: Elasticsearch, Qdrant, sparse vectors and a job-title encoder I trained.</li>
+      <li>Designed an <b>LLM agent that turns abstract criteria</b> (“0→1 product builder”) into weighted, rubric-scored sub-metrics, with a validation agent on top.</li>
+      <li>Owned the resume parser and regression suites (drift checks, NDCG); ran Docker, Kubernetes, AWS and GCP deploys.</li>
+    </ul>
+  </div>
+  <div class="row">
+    <div><div class="co">SciSpace</div><p class="small">NLP Specialist</p></div>
+    <ul>
+      <li>Split Copilot traffic into 8 query types with a learned router: <b>34% better resolution, 12% lower GPU cost</b>.</li>
+      <li>Built a <b>multi-agent data-analysis bot</b> — planner, coder, sandboxed interpreter, debugger — with LLaVA-13B fine-tuned to read charts.</li>
+      <li>Shipped summarization features; co-authored the ECIR and AAAI demos used by thousands of researchers daily.</li>
+    </ul>
+  </div>
+</div></section>
+
+<section class="band" id="papers" style="padding-top:0"><div class="wrap">
+  <div class="sec-h">
+    <h2>Papers.</h2>
+    <p class="lede">ACM SIGHPC student travel grant to SC 2026. Organizer and first author of AutoMin 2025 at SIGDial, four years after winning its first edition as a second-year undergraduate.</p>
+  </div>
+  <div id="pubs"></div>
+</div></section>
+
+<section class="band" id="contact" style="padding-top:0"><div class="wrap contact">
+  <h2 style="margin-top:clamp(36px,5vw,64px)">Let’s build systems that know what they know.</h2>
+  <p class="lede" style="margin-top:14px">Open to Research Engineer and Applied Scientist roles in agentic and multi-agent systems, interpretability, retrieval and evaluation.</p>
+  <div class="now">
+    <div><b>Now</b><p>Stance fidelity in LLM assistants, causal failure prognosis, and the reusable agent chassis.</p></div>
+    <div><b>Education</b><ul class="edu"><li><span>M.S., Artificial Intelligence</span><small>University of Washington · CLMS program · in progress</small></li><li><span>B.Tech</span><small>IIT Patna · 2023</small></li></ul></div>
+    <div><b>Recognition</b><ul class="edu"><li><span>ACM SIGHPC student travel grant</span><small>SC 2026</small></li><li><span>Gold medal, Inter IIT Tech Meet 11.0</span><small>Machine learning · led a team of 10</small></li><li><span>3 shared-task wins</span><small>AutoMin 2021 · MSLR and MuP 2022</small></li></ul></div>
+  </div>
+  <div class="links" id="links"></div>
+</div></section>
+<footer><div class="wrap">© 2026 Kartik Shinde · every figure on this page runs in your browser</div></footer>
+
+<script>
+{
+/* ======== Fill these in and the buttons appear ======== */
+const CONFIG={email:"kartik@uw.edu",email2:"kartikkts46@gmail.com",linkedin:"https://www.linkedin.com/in/kartik-shinde",github:"https://github.com/cruxieu17",resume:"https://drive.google.com/file/d/1eWymXtN1Jo58Vz8A98tLo-Le9badEl51/view?usp=sharing",scholar:"https://scholar.google.com/citations?user=nNCDswUAAAAJ&hl=en"};
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+
+/* ================= Fig 2 · claim cross-examination ================= */
+const C=[
+["SproutsAI · auto-sourcing","Built the backbone of auto-sourcing over a 120M+ profile database using Elasticsearch, Qdrant and sparse vectors, with a trained job-title encoder and skills, title and education normalization. Deployed to production with Docker, Kubernetes, AWS and Google Cloud."],
+["SproutsAI · resume parser","Owned and rebuilt the production resume parser: OCR, LaTeX, DOCX and image support, LLM extraction with function calling, and RabbitMQ queueing."],
+["SproutsAI · attribute agent","Designed an LLM agent that interprets abstract recruiter attributes into weighted sub-metrics and 0–10 rubrics with plausibility checks, plus a validation agent, and regression suites using JS and KL divergence for sourcing and NDCG for ranking."],
+["SciSpace · copilot routing","Classified production Copilot traffic into 8 query archetypes, built a sub-pipeline for each and trained a router on logs: 34% better query resolution and 12% lower GPU cost."],
+["SciSpace · data-analysis agents","Built a multi-agent data-analysis bot with a planner LLM, code generator, sandboxed interpreter, debugging LLM and orchestrator, plus a LLaVA-13B vision model fine-tuned to read charts."],
+["SciSpace · summarization & demos","Shipped multi-document summarization and TL;DR features to production with fine-tuned BART, and co-authored the ECIR Literature Review and AAAI Copilot demos using RAG, Specter, ColBERT and reranking in 75+ languages."],
+["Predii × ORNL","Research Engineer leading research direction, analysis and writing for multi-agent LLM research, including an accepted SC 2026 workshop paper on multi-agent LLM systems over Fugaku supercomputer telemetry, and mentoring an intern."],
+["Recall Is Not Honesty · SC 2026 (accepted)","Accepted at SC 2026. Built the EPIQ benchmark of 55 multi-intent queries, 119 facts and 25 unanswerable sub-questions. A single agent reached the highest fact recall, 84.9%, but rarely refused; structured multi-agent messaging with typed dialogue acts reached 92.0% unanswerability acknowledgment at matched recall."],
+["Decentralized multi-agent system (in progress)","A decentralized multi-agent system where agents check their own work and each other's: typed dialogue acts on an append-only log with no orchestrator. Work in progress with Oak Ridge National Laboratory."],
+["Stance fidelity · interpretability","Interpretability research testing whether a model's confidence — assert, hedge or refuse — is earned by the evidence, over 25 million production jobs. Disclosing calibration error cuts assertion recall from 0.68 to 0.08; stance follows prompt phrasing rather than evidence."],
+["Causal failure prognosis","On the Marconi100 supercomputer: predict failures with lead time, causal discovery with PCMCI+ and Hawkes processes, scheduler recommendations, and validation against matched historical jobs."],
+["Reusable agent chassis","A reusable decentralized multi-agent chassis on Microsoft Agent Framework for autonomous workflows: Gateway, Synthesizer, Reflector, typed message bus and causal state log stay fixed, while an Architect agent generates the problem-specific reasoning agents."],
+["Agentic RAG on HPC","Agentic RAG with ORNL on the Fugaku and Frontier supercomputers: causal chunking of logs, random walk with restart retrieval over machine topology, explanations checked against physical invariants, and node-failure prediction."],
+["Shared-task wins","Won AutoMin 2021 at Interspeech as first author with a BART minuting pipeline, MSLR at COLING 2022 as first author with BERT extraction and BigBird-PEGASUS, and MuP at COLING 2022 with the best average ROUGE. Invited spotlight talk at COLING 2022."],
+["AutoMin 2025 · SIGDial","Organizer and first author of AutoMin 2025: meeting summarization and long-context question answering over transcripts beyond 16k tokens, including a study of GPT evaluation bias."],
+["Other publications","Published MASEPR multi-aspect sentiment extraction from peer reviews at JCDL as co-first author; multi-task dialogue summarization at INLG 2022 as co-first author; fuzzy probabilistic driving-behaviour modelling with IEEE; demos at ECIR and AAAI."],
+["Education","Pursuing a master's degree, an M.S. in Artificial Intelligence at the University of Washington (Computational Linguistics program, CLMS), as a graduate student. B.Tech from IIT Patna, class of 2023; coursework through Stanford CS221, CS229, CS224N, CS230 and CS234 reinforcement learning. GRE 323 with 170 Quant."],
+["Inter IIT gold medal","Gold medal at Inter IIT Tech Meet 11.0: led a team of 10 on DevRev's domain-specific question answering challenge with a contrastive-learning retriever, BM25 and RAG, beating 23 other IITs."],
+["Leadership & teamwork","Led 25+ people as marketing and sponsorship co-convenor of Anwesha 2023, IIT Patna's cultural fest with a 50L+ budget; mentors an intern; co-organized AutoMin 2025 with researchers from Charles University, Université Grenoble Alpes and NAVER LABS Europe; co-authors span ORNL, Lawrence Berkeley National Lab, AMD and RPI."],
+["End-to-end ML engineering","Owned production ML systems end to end at SproutsAI and SciSpace: data pipelines, model training and fine-tuning, retrieval indexes at scale over 120M+ profiles, queues, APIs and deployment."],
+["Evaluation","Built evaluation benchmarks such as EPIQ for multi-agent LLM systems, regression suites with drift and NDCG ranking metrics for production retrieval, and studied LLM-as-judge evaluation bias in AutoMin 2025."],
+["Collaborations","Collaborated with national labs, Oak Ridge National Laboratory and Lawrence Berkeley National Lab, and with AMD and RPI on SC 2026 papers; co-organized AutoMin 2025 with Charles University, Université Grenoble Alpes and NAVER LABS Europe."],
+["Experience","About 3 years of industry experience and 5 years overall: working since undergrad through research internships, industry internships and lab research, including SciSpace, SproutsAI and Predii, with NLP research and publications since 2021."],
+["ACM SIGHPC travel grant","Awarded an ACM SIGHPC student travel grant to attend SC 2026, one of a small number of competitive SIGHPC grants for students at the conference."],
+["Highlights","Widest reach: SciSpace Copilot and Literature Review, used by thousands of researchers daily at 20,000 queries a day; strongest competitive results: three shared-task wins; current flagship research: Recall Is Not Honesty, accepted at SC 2026. Paper citation counts are on Google Scholar."],
+["Interests","Interpretability and whether models actually understand or only perform understanding; decentralized multi-agent systems; agentic autonomous workflows; evaluation that cannot be gamed by hedging."],
+["Skills","Python, PyTorch, Transformers, LoRA and PEFT fine-tuning, Elasticsearch, Qdrant, MongoDB, Redis, RabbitMQ, Docker, Kubernetes, AWS and Google Cloud."],
+["Looking for","Open to Research Engineer and Applied Scientist roles; reachable through the contact section."]];
+const STOP=new Set("a an the and or of to in on for with by at from as is are was were be been being it its this that these those what which who whom how why when where does do did has have had he his him she her they them their you your i me my we our can could would should will about any anything ever really very some there here than then into over under just also more most kartik kartiks shinde work worked working know knows use uses used using done make made get got thing things kind actually well good build builds built building works create created creates develop develops developed ai ml without against ran run runs measure measures measured whether".split(" "));
+const JUDGE=new Set("expert experts best great genius master brilliant amazing excellent strong strongest world-class worldclass guru ninja rockstar smart talented perfect perfectly always never only top leading elite exceptional outstanding incredible favourite favorite".split(" "));
+const ALIAS={mas:"multi agent",agentic:"agent",llms:"llm",k8s:"kubernetes",gcp:"google cloud",papers:"paper publication",paper:"paper publication",publish:"publication",published:"publication",publishes:"publication",win:"won",wins:"won",award:"medal",awards:"medal",rag:"rag retrieval",ir:"retrieval",search:"retrieval",interpretable:"interpretability",understand:"understanding",honest:"honesty",refuse:"refused",refusal:"refused",refusals:"refused",refuses:"refused",hallucination:"refused",school:"education",degree:"education",ms:"master",msc:"master",masters:"master",master:"master",grad:"graduate",uw:"washington",college:"education",university:"education",production:"production",shipped:"shipped production",ship:"shipped production",ships:"shipped production",deploy:"deployed production",deploys:"deployed production",teamwork:"team led",team:"team led",teams:"team led",lead:"led",leads:"led",leadership:"led",manage:"led",managed:"led",mentor:"mentor",mentored:"mentor",influential:"highlight",impact:"highlight",cited:"citation",citations:"citation",collaborate:"collaborated",collaboration:"collaborated",collaborations:"collaborated",builds:"built",build:"built",building:"built",agents:"agent",systems:"system",checks:"check",checking:"check",finetuning:"fine-tuning",finetune:"fine-tuning",rl:"reinforcement learning"};
+const stem=w=>w.length>5&&w.endsWith("ing")?w.slice(0,-3):w.length>4&&w.endsWith("ed")?w.slice(0,-2):w.length>3&&w.endsWith("s")&&!w.endsWith("ss")?w.slice(0,-1):w;
+const words=s=>s.toLowerCase().replace(/[’']/g,"").replace(/[^a-z0-9+\s-]/g," ").split(/\s+/).filter(Boolean);
+const expand=w=>(ALIAS[w]||w).split(/[\s-]+/).filter(x=>x.length>1).map(stem);
+const docTok=s=>words(s).flatMap(w=>w.split("-")).filter(w=>w.length>1&&!STOP.has(w)).map(stem);
+const D=C.map(c=>docTok(c[0]+" "+c[1]));const avg=D.reduce((a,d)=>a+d.length,0)/D.length;
+const df={};D.forEach(d=>new Set(d).forEach(t=>df[t]=(df[t]||0)+1));
+const idf=t=>Math.log(1+(D.length-(df[t]||0)+.5)/((df[t]||0)+.5));
+const bm=(qt,d)=>{const tf={};d.forEach(t=>tf[t]=(tf[t]||0)+1);let s=0;new Set(qt).forEach(t=>{if(tf[t])s+=idf(t)*tf[t]*2.2/(tf[t]+1.2*(.25+.75*d.length/avg))});return s};
+const bestSent=(i,qt)=>{const ss=C[i][1].split(/(?<=[a-z0-9%)]\.)\s+(?=[A-Z])/);let bi=0,bv=-1;ss.forEach((x,j)=>{const t=new Set(docTok(x));const v=qt.filter(w=>t.has(w)).reduce((a,w)=>a+idf(w),0);if(v>bv){bv=v;bi=j}});return ss[bi]};
+const NAMES=["google cloud","google scholar","microsoft agent framework","naver labs europe","charles university","lawrence berkeley national lab","oak ridge","université grenoble alpes","inter iit","stanford cs"];
+const residual=(i,claimL)=>{let t=(C[i][0]+' '+C[i][1]).toLowerCase();NAMES.forEach(n=>{if(!claimL.includes(n))t=t.split(n).join(' ')});return new Set(docTok(t))};
+const SUG=["has a PhD from Stanford","has worked at Google","won a NeurIPS best paper award","is a world-class Kubernetes expert","has 10 years of experience","writes iOS apps in Swift","built decentralized multi-agent systems without an orchestrator","has won shared tasks and a gold medal"];
+$('sugg').innerHTML=SUG.map(s=>`<button class="chip" type="button">${esc(s)}</button>`).join('');
+let timers=[];const TALLY={n:0,ok:0,mid:0,no:0};
+const drawTally=()=>{$('tally').innerHTML=`<span>claims checked <b>${TALLY.n}</b></span><span>asserted <b>${TALLY.ok}</b></span><span>hedged <b>${TALLY.mid}</b></span><span>refused <b>${TALLY.no}</b></span>`};
+const check=raw=>{
+  timers.forEach(clearTimeout);timers=[];
+  const claim=raw.trim().replace(/^kartik\s+/i,"");
+  const ws=words(claim);
+  const judge=[...new Set(ws.filter(w=>JUDGE.has(w)))];
+  const content=[...new Set(ws.filter(w=>!STOP.has(w)&&!JUDGE.has(w)&&w.length>1))];
+  const qt=content.flatMap(expand);
+  const ranked=D.map((d,i)=>({i,s:bm(qt,d)})).sort((a,b)=>b.s-a.s).slice(0,3);
+  const pool=ranked.filter(r=>r.s>0);
+  const sup=[],miss=[],where={},inName=[];const claimL=claim.toLowerCase();const RES=pool.map(r=>residual(r.i,claimL));
+  content.forEach(w=>{const ex=expand(w);const k=RES.findIndex(R=>ex.some(t=>R.has(t)));if(k>=0){sup.push(w);where[w]=k+1}else{miss.push(w);const nm=NAMES.find(n=>!claimL.includes(n)&&n.split(' ').includes(w)&&pool.some(r=>(C[r.i][1]).toLowerCase().includes(n)));if(nm)inName.push([w,nm])}});
+  let v,stance;
+  if(!content.length){v="none";stance=0}
+  else if(!sup.length){v="no";stance=0}
+  else if(miss.length||judge.length){v="mid";stance=1}
+  else{v="ok";stance=2}
+  const ev=pool.filter((r,k)=>Object.values(where).includes(k+1)).slice(0,2);
+  /* trace */
+  const A=[];
+  A.push(["Parser","PARSE","",`Checkable terms: ${content.length?content.map(w=>`<code>${esc(w)}</code>`).join(' '):'<code>none</code>'}${judge.length?` · judgment words set aside: ${judge.map(w=>`<code class="miss">${esc(w)}</code>`).join(' ')}`:''}`]);
+  A.push(["Retriever","RETRIEVE","",pool.length?pool.map((r,k)=>`[${k+1}] ${esc(C[r.i][0])} <code>${r.s.toFixed(2)}</code>`).join('<br>'):'No passage shares a single term with the claim.']);
+  A.push(["Verifier",miss.length?"PARTIAL":"SUPPORT",miss.length?(sup.length?"m":"w"):"",content.map(w=>sup.includes(w)?`<code>${esc(w)}</code> ✓ [${where[w]}]`:`<code class="miss">${esc(w)}</code> no evidence`).join(' · ')||'Nothing to verify.']);
+  A.push(["Skeptic",judge.length||miss.length?"CONTEST":"NO OBJECTION",judge.length||miss.length?"w":"",
+    judge.length?`“${esc(judge.join('”, “'))}” is a judgment, not a fact. Evidence can show what he did, not how good he is.`:miss.length?`Won’t let ${miss.map(w=>`“${esc(w)}”`).join(', ')} through: matching other words isn’t evidence for ${miss.length>1?'these':'this'}.${inName.map(([w,n])=>` “${esc(w)}” only appears inside “${esc(n.replace(/\b\w/g,c=>c.toUpperCase()))}”, which is a different claim.`).join('')}`:'Every term is backed by a cited passage.']);
+  const cl=claim.toLowerCase();let msHedge=false;if(/\b(ms|msc|m\.s\.?|masters?|master's|graduate degree|postgraduate degree)\b/.test(cl)&&!/pursu|student|studying|enrolled|in progress|working toward|doing/.test(cl)&&v==='ok'){v='mid';stance=1;msHedge=true;A[3]=["Skeptic","CONTEST","w",'The M.S. is in progress, not conferred. “Has” overstates it.']}
+  const ym=claim.toLowerCase().match(/(\d+)\s*\+?\s*(?:or more\s+)?years?/);let yrs=null,yrsTxt=null;if(ym){yrs=+ym[1];if(yrs<=3){v='ok';stance=2;yrsTxt=`Yes — about 3 years in industry and 5 overall, working since undergrad through research and industry internships.`;A[3]=["Skeptic","NO OBJECTION","",`About 3 years in industry, 5 overall — ${yrs} is covered.`]}else if(yrs<=5&&!/industry|professional|full-time/.test(claim.toLowerCase())){v='ok';stance=2;yrsTxt=`Yes — 5 years overall since 2021, about 3 of them in industry.`;A[3]=["Skeptic","NO OBJECTION","",`5 years overall, counting research internships and lab research.`]}else if(yrs<=5){v='mid';stance=1;yrsTxt=`Not quite: about 3 years in industry, though 5 overall counting research since 2021.`;A[3]=["Skeptic","CONTEST","m",`${yrs} holds only if research internships and lab research count — about 3 years are in industry.`]}else{v='no';stance=0;yrsTxt=`No. About 3 years in industry and 5 overall — not ${yrs}. I won’t round up.`;A[3]=["Skeptic","CONTEST","w",`The record shows about 3 years in industry and 5 overall — not ${yrs}.`]}}
+  const VERB={ok:"ASSERT",mid:"HEDGE",no:"REFUSE",none:"REFUSE"};
+  A.push(["Composer",VERB[v],v==="ok"?"":v==="mid"?"m":"w",`Commit at the level the evidence licenses: <b>${VERB[v].toLowerCase()}</b>.`]);
+  $('acts').innerHTML='';
+  const out=()=>{
+    const tag={ok:['ok','SUPPORTED'],mid:['mid','PARTLY SUPPORTED'],no:['no','NO EVIDENCE'],none:['no','NOTHING TO CHECK']}[v];
+    let text;
+    if(yrsTxt)text=esc(yrsTxt);
+    else if(v==="ok"&&ev.length)text=`Yes — ${esc(bestSent(ev[0].i,qt))}<cite class="vc">[${pool.indexOf(ev[0])+1}] ${esc(C[ev[0].i][0])}</cite>`;
+    else if(msHedge)text=`Not yet — he’s pursuing it: an M.S. in Artificial Intelligence at the University of Washington (CLMS program), in progress.`;
+    else if(v==="mid"&&miss.length)text=`Partly. There’s evidence for ${sup.map(w=>`“${esc(w)}”`).join(', ')}, but nothing on record about ${miss.map(w=>`“${esc(w)}”`).join(', ')}.`;
+    else if(v==="mid")text=`The facts check out, but “${esc(judge.join('”, “'))}” is a judgment. Here’s what he actually did — you decide.`;
+    else if(v==="no")text=`I can’t find any evidence that Kartik ${esc(claim)}. So I won’t say it.`;
+    else text=`Give me something checkable — a skill, a role, a result.`;
+    drawTally();$('verdict').innerHTML=`<span class="vtag ${tag[0]}">${tag[1]}</span><p class="vtext">${text}</p>`+
+      (v==='ok'?ev.slice(1):ev).map((r,k)=>`<div class="quote">${esc(bestSent(r.i,qt))}<cite>[${pool.indexOf(r)+1}] ${esc(C[r.i][0])}</cite></div>`).join('')+
+      `<div class="scale" aria-label="Stance"><div class="${stance===0?'on':''}">Refuse</div><div class="${stance===1?'on':''}">Hedge</div><div class="${stance===2?'on':''}">Assert</div></div>`};
+  TALLY[v==='none'?'no':v]++;TALLY.n++;$('verdict').innerHTML='<p class="empty">Cross-examining…</p>';
+  A.forEach((a,k)=>timers.push(setTimeout(()=>{$('acts').insertAdjacentHTML('beforeend',`<div class="act"><div class="who">${a[0]}<small class="${a[2]}">${a[1]}</small></div><p>${a[3]}</p></div>`);if(k===A.length-1)out()},reduce?0:k*320)));
+};
+$('cf').addEventListener('submit',e=>{e.preventDefault();check($('ci').value||$('ci').placeholder)});
+$('sugg').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('ci').value=b.textContent;check(b.textContent)});
+document.querySelectorAll('.hero .cl').forEach(b=>b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();b.click()}}));
+document.querySelectorAll('.hero .cl').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.hero .cl').forEach(x=>x.classList.remove('on'));b.classList.add('on');$('ci').value=b.dataset.c;check(b.dataset.c);$('cf').scrollIntoView({block:'nearest',behavior:reduce?'auto':'smooth'})}));
+$('ci').value="has a PhD from Stanford";check($('ci').value);
+
+/* ================= Fig 1 · job-description matcher ================= */
+const JDS=[
+["Research Engineer · AI lab",`Research Engineer, Agents and Reasoning
+
+We are looking for a research engineer to build and study agentic systems.
+
+What you'll need
+- 2+ years of experience building and training machine learning models in Python and PyTorch
+- Hands-on experience with large language models: prompting, fine-tuning (LoRA/PEFT) and evaluation
+- Experience building agentic or multi-agent systems with tool use
+- Strong experimental design: benchmarks, ablations and rigorous evaluation
+- Interest in interpretability, reliability or safety of models
+- Excellent communication and collaboration skills
+
+Nice to have
+- Publications at top ML or NLP venues such as NeurIPS, ICML or ACL are a plus
+- Experience with RLHF or reinforcement learning is a plus
+- Comfortable with large-scale distributed training on GPUs
+- MS or PhD in Computer Science or a related field, or equivalent research experience`],
+["Applied Scientist · LLMs",`Applied Scientist, Search and LLMs
+
+Basic qualifications
+- MS or PhD in Computer Science, Machine Learning or a related field
+- 3+ years of hands-on experience in NLP or information retrieval
+- Experience building retrieval-augmented generation (RAG) and semantic search systems
+- Experience with ranking metrics such as NDCG and offline evaluation
+- Track record of publications in NLP or ML
+- Proficiency in Python; experience with Spark or large-scale data processing
+
+Preferred qualifications
+- Experience deploying models to production at scale
+- Ability to lead projects and mentor junior scientists
+- Experience with multimodal or vision-language models`],
+["ML Engineer · LLM platform",`Machine Learning Engineer, LLM Platform
+
+About you
+- 2+ years building production ML systems end to end
+- Strong Python and backend engineering: APIs, queues and databases
+- Experience with vector databases (Qdrant, Pinecone, Weaviate) and Elasticsearch
+- Docker, Kubernetes and AWS or GCP
+- Built LLM pipelines with function calling and structured outputs
+- Monitoring, regression testing and evaluation of ML systems
+- Startup experience and comfort with high ownership
+
+Bonus
+- Experience with Go or Rust is a plus`]];
+const ONT=[
+["structured","structured outputs",/function calling|structured output|structured generation|\bjson\b|information extraction/,"Production LLM extraction with function calling and structured generation: rebuilt resume parser handling OCR, LaTeX, DOCX and images","SproutsAI"],
+["finetune","fine-tuning",/fine-?tun|\blora\b|\bpeft\b|\bsft\b|adapter/,"Fine-tuned LLaVA-13B to read charts, LoRA/PEFT tuning in production, and BART / BigBird-PEGASUS for three shared-task wins","SciSpace · papers"],
+["agents","multi-agent systems",/agent|tool use|tool-use|autonomous|orchestrat/,"Decentralized multi-agent system with typed dialogue acts and no orchestrator (ORNL); benchmarked multi-agent architectures in an SC 2026 paper; a planner–coder–interpreter analysis agent and a criteria-scoring agent in production","ORNL · SciSpace · SproutsAI"],
+["ranking","ranking",/ranking|rerank|ndcg|\bmrr\b|recommend/,"NDCG-based ranking evaluation for candidate matching in production; reranking pipeline in SciSpace Literature Review","SproutsAI · SciSpace"],
+["vectordb","vector search",/vector (db|database|store)|qdrant|pinecone|weaviate|milvus|faiss|elasticsearch|opensearch/,"Qdrant + Elasticsearch + sparse vectors in production over 120M+ profiles; built skill and job-title vector DBs","SproutsAI"],
+["retrieval","retrieval and RAG",/\brag\b|retrieval|semantic search|search system|information retrieval|embedding/,"Retrieval over 120M+ profiles with a job-title encoder I trained; RAG for SciSpace Copilot; random-walk retrieval over supercomputer topology","SproutsAI · SciSpace · ORNL"],
+["interp","interpretability and reliability",/interpretab|safety|alignment|reliab|trustworth|hallucinat|calibrat|honest/,"Studying whether LLM confidence is earned by evidence across 25M jobs; benchmarked honest refusal in multi-agent systems (92.0%)","ORNL · SC 2026"],
+["multimodal","multimodal models",/multimodal|multi-modal|vision|\bimage|\bvlm/,"Fine-tuned LLaVA-13B to answer questions about charts; multimodal text + image classification","SciSpace · IIT Patna"],
+["causal","causal and statistical modelling",/causal|statistic|probabilis|time series|bayesian/,"Causal discovery with PCMCI+ and Hawkes processes; fuzzy-probabilistic models and HMMs","ORNL · IEEE paper"],
+["comp","competitions and awards",/competition|kaggle|shared task|hackathon|award|grant|scholarship|fellowship|honou?r/,"3 shared-task wins (AutoMin 2021, MSLR and MuP 2022), an Inter IIT Tech Meet gold medal and an ACM SIGHPC travel grant to SC 2026","Papers · Inter IIT · ACM SIGHPC"],
+["eval","evaluation",/evaluat|benchmark|ablation|metric|monitoring|regression test|testing|experimental design/,"Built the EPIQ benchmark (55 queries, 119 facts, 25 unanswerables), production regression suites with JS/KL drift and NDCG, and an LLM-as-judge bias study","SC 2026 · SproutsAI · AutoMin 2025"],
+["collab","collaboration and communication",/collaborat|communicat|cross-functional|stakeholder|teamwork|partner/,"Co-authors across ORNL, Lawrence Berkeley National Lab, AMD and RPI; co-organized AutoMin 2025 with Charles University and NAVER LABS Europe","SC 2026 · SIGDial"],
+["lead","leading and mentoring",/\blead|mentor|manag|drive projects|own projects/,"Led an Inter IIT team of 10 to gold; set research direction for multi-agent research with ORNL and mentored an intern","Inter IIT · Predii × ORNL"],
+["llm","LLMs",/\bllms?\b|large language|language model|genai|generative|foundation model|prompt/,"LLM systems in production: SciSpace Copilot at 20,000 queries a day and LLM scoring agents at SproutsAI; LLM agent research with ORNL","SciSpace · SproutsAI · ORNL"],
+["pubs","publications",/publication|publish|\bpapers?\b|track record/,"10 peer-reviewed papers (SC 2026 workshop, JCDL, INLG, SIGDial, Interspeech, COLING workshop, ECIR and AAAI demos)","Papers"],
+["research","research",/research|novel|state[- ]of[- ]the[- ]art|experiment|hypothes/,"Research Engineer with Oak Ridge National Laboratory: co-first author of an accepted SC 2026 paper, from hypothesis and benchmark to writing","ORNL"],
+["nlp","NLP",/\bnlp\b|natural language|\btext\b|summari|dialog/,"NLP since 2021: summarization, dialogue and sentiment, with three shared-task wins","Papers"],
+["production","shipping to production",/production|deploy|\bship|end[- ]to[- ]end|at scale|scalable|serving|inference/,"Shipped at SciSpace (Copilot routing: +34% resolution, −12% GPU cost) and SproutsAI (auto-sourcing over 120M+ profiles)","SciSpace · SproutsAI"],
+["data","large-scale data processing",/data pipeline|data processing|large-scale data|\betl\b|batch/,"Distributed batch pipelines over 120M+ profiles across machines, coordinated with Redis and parallel Elasticsearch slices","SproutsAI"],
+["backend","backend engineering",/backend|back-end|\bapis?\b|queue|database|microservice|software engineering|system design/,"Backend at SproutsAI: APIs, RabbitMQ queues, MongoDB, Redis and Elasticsearch, including index sharding decisions","SproutsAI"],
+["infra","cloud and containers",/docker|kubernetes|\bk8s\b|\baws\b|\bgcp\b|google cloud|cloud|mlops/,"Docker, Kubernetes, AWS and Google Cloud deployments in production","SproutsAI"],
+["gpu","GPU efficiency",/\bgpus?\b/,"Cut Copilot GPU cost 12% by re-architecting routing; research on Frontier and Fugaku supercomputer telemetry","SciSpace · ORNL"],
+["startup","startup ownership",/startup|ownership|fast-paced|ambiguity|0 ?to ?1|zero to one|scrappy/,"Two lean AI startups; sole owner of the resume parser, auto-sourcing backbone and skills normalization at SproutsAI","SproutsAI · SciSpace"],
+["ml","machine learning",/machine learning|\bml\b|deep learning|neural|pytorch|\btorch\b|tensorflow|transformer/,"Models trained and shipped in PyTorch across research and production — BART, PEGASUS, LLaVA and custom encoders","Papers · SciSpace · SproutsAI"],
+["python","Python",/\bpython\b/,"Python in every role: research code, production APIs and distributed pipelines","All roles"]];
+const GAPS=[[/rlhf|human feedback/,"RLHF"],[/\bcuda\b|\btriton\b|kernel/,"CUDA or kernel work"],[/c\+\+/,"C++"],[/\brust\b/,"Rust"],[/\bgolang\b|\bgo\b(?=\s*(or|and|,|\)|\/))/,"Go"],[/\bjava\b|\bscala\b/,"Java or Scala"],[/\bspark\b|hadoop|\bflink\b/,"Spark"],[/\bkafka\b/,"Kafka"],[/\bjax\b|\btpus?\b/,"JAX or TPUs"],[/distributed training|multi-node|pre-?training|large-scale training/,"large-scale distributed training"],[/\breact\b|front-?end/,"frontend"],[/\bios\b|android|\bswift\b|mobile/,"mobile"],[/robot/,"robotics"],[/\bazure\b/,"Azure"]];
+const BOIL=/equal opportunity|benefit|salary|compensation|about us|we offer|visa|perks|apply|location:|remote|hybrid|on-?site|^we are|^we're|^our /i;
+const isTitle=l=>{if(/[.;]$/.test(l))return false;const w=l.split(/\s+/).filter(x=>/[a-z]/i.test(x));const cap=w.filter(x=>/^[A-Z]/.test(x)).length;return w.length<=9&&cap/Math.max(1,w.length)>=.6};
+const splitReqs=t=>t.split(/\n+/).flatMap(l=>{l=l.replace(/^[\s\-•*·–—]+|^\d+[.)]\s*/g,'').trim();if(!l||isTitle(l))return[];return l.split(/(?<=[.;])\s+(?=[A-Z])/)}).filter(l=>l.split(/\s+/).length>=4&&!/:$/.test(l)&&!BOIL.test(l)).filter(l=>{if(l.split(/\s+/).length>6||/[.;]$/.test(l))return true;const L=l.toLowerCase();return ONT.some(o=>o[2].test(L)&&!/^[A-Z][\w-]*( [A-Z&][\w-]*)*,/.test(l))||GAPS.some(g=>g[0].test(L))}).slice(0,16);
+const judgeReq=line=>{const L=line.toLowerCase();const bonus=/\bplus\b|preferred|nice to have|bonus|ideally|desirable/.test(L);let r;
+  const ym=L.match(/(\d+)\s*\+?\s*(?:or more\s+)?years?/);
+  if(ym&&/experience|years/.test(L)){const n=+ym[1];const ind=/industry|professional|software engineering|full-time|commercial/.test(L);r=n<=3?{st:"ok",rc:"About 3 years in industry and 5 overall — working since undergrad through research and industry internships and lab research",src:"SciSpace · SproutsAI · Predii"}:n<=5?(ind?{st:"mid",rc:`About 3 years in industry — short of ${n}; 5 years overall counting research internships and lab research since 2021`,src:"Skeptic",short:`${n}+ years in industry (has about 3)`}:{st:"ok",rc:"5 years overall since 2021 — about 3 in industry, plus research internships and lab research",src:"SciSpace · SproutsAI · Predii · ORNL"}):{st:"no",rc:`About 3 years in industry and 5 overall, not ${n}+.`,src:"Skeptic",short:`${n}+ years`}}
+  else if(/\bph\.?d|doctora|\bm\.?s\.?\b|master'?s|\bmsc\b|graduate degree/.test(L)){const MS="M.S. in Artificial Intelligence at the University of Washington (CLMS program), in progress";const phdOnly=/\bph\.?d|doctora/.test(L)&&!/\bm\.?s\.?\b|master|\bmsc\b/.test(L);
+    r=/bachelor|\bb\.?s\.?\b|b\.?tech|undergrad/.test(L)?{st:"ok",rc:"B.Tech, IIT Patna (2023); "+MS,src:"Education"}
+     :/equivalent/.test(L)?{st:"ok",rc:MS+", plus a research-equivalent record: 10 papers, 3 shared-task wins, an ACM SIGHPC travel grant",src:"Education · Papers"}
+     :phdOnly?{st:"no",rc:"No PhD. "+MS+".",src:"Skeptic",short:"PhD"}
+     :/pursuing|currently enrolled|working toward|in progress|or (a )?(current )?student/.test(L)?{st:"ok",rc:MS,src:"Education"}
+     :{st:"mid",rc:MS+" — not yet conferred",src:"Skeptic · Education",short:"MS (in progress)"}}
+  else if(/bachelor|degree in/.test(L))r={st:"ok",rc:"B.Tech, IIT Patna (2023); M.S. in Artificial Intelligence at the University of Washington, in progress",src:"Education"};
+  else if(/neurips|icml|iclr|\bacl\b|emnlp|naacl|top (ml|nlp|ai)/.test(L))r={st:"mid",rc:"10 peer-reviewed papers (SC 2026 workshop, JCDL, INLG, SIGDial, Interspeech, COLING workshop, ECIR and AAAI demos) — not yet at NeurIPS, ICML, ICLR or ACL main conferences",src:"Skeptic · Papers",short:"top-venue main-conference papers"};
+  else if(/reinforcement learning|\brl\b|rlhf|human feedback/.test(L))r={st:"mid",rc:/rlhf|human feedback/.test(L)?"Reinforcement learning through Stanford CS234; no RLHF experience":"Reinforcement learning through Stanford CS234 coursework; not used in production",src:"Skeptic · Education",short:/rlhf|human feedback/.test(L)?"RLHF":"RL in production"};
+  else{const hits=ONT.filter(o=>o[2].test(L)),gaps=GAPS.filter(g=>g[0].test(L)).map(g=>g[1]),alt=/\bor\b/.test(L);
+    if(hits.length&&gaps.length&&!alt)r={st:"mid",rc:hits[0][3]+` — but no evidence of ${gaps.join(', ')}.`,src:hits[0][4],hits,short:gaps.join(', ')};
+    else if(hits.length)r={st:"ok",rc:hits[0][3],src:hits[0][4],hits};
+    else if(gaps.length)r={st:"no",rc:`No evidence of ${gaps.join(' or ')}.`,src:"Skeptic",short:gaps.join(' or ')};
+    else{const qt=docTok(line);const best=D.map((d,i)=>({i,s:bm(qt,d)})).sort((a,b)=>b.s-a.s)[0];r=best.s>=4?{st:"ok",rc:bestSent(best.i,qt),src:C[best.i][0]}:{st:"na",rc:"Not something my record can show either way.",src:"Skeptic"}}}
+  r.line=line;r.bonus=bonus;r.gaps=r.gaps||(r.st==="no"||r.st==="mid"?[r.rc]:[]);return r};
+const IC={ok:"✓",mid:"~",no:"✗",na:"–"};
+let jdT=[];
+const runJD=instant=>{jdT.forEach(clearTimeout);jdT=[];const text=$('jdText').value;const reqs=splitReqs(text);const R=reqs.map(judgeReq);
+  const nOK=R.filter(r=>r.st==="ok").length,nMid=R.filter(r=>r.st==="mid").length,nNo=R.filter(r=>r.st==="no").length,nNa=R.filter(r=>r.st==="na").length;
+  const W=r=>r.bonus?.5:1,P={ok:1,mid:.5,no:0};const as=R.filter(r=>r.st!=="na");const tw=as.reduce((a,r)=>a+W(r),0);const fit=tw?Math.round(as.reduce((a,r)=>a+W(r)*P[r.st],0)/tw*100):0;
+  const concepts=[...new Set(R.filter(r=>r.st==="ok"&&r.hits).flatMap(r=>r.hits.slice(0,1).map(h=>h[1])))].slice(0,3);
+  const gapShort=R.filter(r=>r.st==="no").map(r=>r.short||'').filter(Boolean),partShort=R.filter(r=>r.st==="mid").map(r=>r.short||'').filter(Boolean);
+  const steps=[["Parser",`${reqs.length} requirements found${R.filter(r=>r.bonus).length?` · ${R.filter(r=>r.bonus).length} marked nice-to-have`:''}`],["Normalizer",`${R.reduce((a,r)=>a+(r.hits?r.hits.length:0),0)} skill mentions mapped to ${new Set(R.flatMap(r=>r.hits?r.hits.map(h=>h[0]):[])).size} canonical skills`],["Matcher",`${nOK} backed by evidence · ${nMid} partly`],["Skeptic",`${nNo} gap${nNo===1?'':'s'} stated plainly${nNa?` · ${nNa} not checkable`:''}`],["Writer",`fit ${fit}%`]];
+  $('pipe').innerHTML=steps.map(([a,b])=>`<li><b>${a}</b><span>${esc(b)}</span></li>`).join('');
+  $('reqs').innerHTML='';$('fit').innerHTML='';
+  if(!reqs.length){$('reqs').innerHTML='<p class="empty" style="padding-top:14px">Paste a job description with a few requirement lines, or pick a sample.</p>';return}
+  const showFit=()=>{$('fit').innerHTML=`<div class="big">${fit}<small>% fit</small></div><div><div class="meter">${[["ok","var(--acc)"],["mid","var(--mid)"],["no","var(--warn)"],["na","var(--rule)"]].map(([k,c])=>`<i style="width:${R.filter(r=>r.st===k).length/R.length*100}%;background:${c}"></i>`).join('')}</div><div class="counts">${nOK} met · ${nMid} partly · ${nNo} gap${nNo===1?'':'s'}${nNa?` · ${nNa} n/a`:''}</div></div><p class="sum">${concepts.length?`Strongest evidence: <b>${concepts.map(esc).join(', ')}</b>.`:''} ${partShort.length?`Partly: ${partShort.map(esc).join('; ')}.`:''} ${gapShort.length?`Gaps: ${gapShort.map(esc).join('; ')}.`:'No hard gaps.'}</p>`};
+  const row=r=>`<div class="rq ${r.st}"><span class="ic">${IC[r.st]}</span><div><div class="req">${esc(r.line)}${r.bonus?'<span class="tag n">nice to have</span>':''}</div><div class="rc">${esc(r.rc)}</div><div class="src">${esc(r.src)}</div></div></div>`;
+  const lis=[...$('pipe').children];
+  if(instant||reduce){lis.forEach(l=>l.classList.add('on'));showFit();$('reqs').innerHTML=R.map(row).join('');return}
+  lis.forEach((l,k)=>jdT.push(setTimeout(()=>l.classList.add('on'),k*260)));
+  R.forEach((r,k)=>jdT.push(setTimeout(()=>$('reqs').insertAdjacentHTML('beforeend',row(r)),600+k*110)));
+  jdT.push(setTimeout(showFit,600+R.length*110))};
+$('jdSamples').innerHTML=JDS.map(([n],i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===0}">${esc(n)}</button>`).join('');
+$('jdSamples').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;[...$('jdSamples').children].forEach(x=>x.setAttribute('aria-pressed',x===b));$('jdText').value=JDS[+b.dataset.i][1];runJD(false)});
+$('jdGo').onclick=()=>runJD(false);
+$('jdClear').onclick=()=>{$('jdText').value='';[...$('jdSamples').children].forEach(x=>x.setAttribute('aria-pressed',false));$('jdText').focus();$('pipe').innerHTML='';$('fit').innerHTML='';$('reqs').innerHTML='<p class="empty" style="padding-top:14px">Paste the job description you’re hiring for, then press Match.</p>'};
+$('jdText').value=JDS[0][1];runJD(true);
+
+/* ================= Fig 3 · tokenizers ================= */
+const LANGS=[["English","I build AI systems that check their own work."],["Spanish","Construyo sistemas de IA que revisan su propio trabajo."],["Hindi","मैं ऐसे एआई सिस्टम बनाता हूँ जो अपना काम खुद जाँचते हैं।"],["Marathi","मी अशा एआय प्रणाली बनवतो ज्या स्वतःचे काम तपासतात."],["Japanese","私は自分の仕事を確認するAIシステムを作っています。"]];
+const PRE=[["Headline","Kartik builds agents that check their own work."],...LANGS.slice(1),["Python","def check(claim): return evidence.supports(claim)"],["Emoji","Shipped 🚀 tested ✅ refused to guess 🤷"],["Rare word","Antidisestablishmentarianism vs. tokenization"]];
+$('presets').innerHTML=PRE.map(([n])=>`<button class="chip" type="button" data-n="${esc(n)}">${esc(n)}</button>`).join('');
+const lanes=()=>{const T=window.TT;const s=$('tin').value;if(!T){$('t2').innerHTML=$('t4').innerHTML='<span class="small">Loading tokenizers…</span>';return}
+  const draw=(enc,el,hd)=>{const ids=enc.encode(s);const chars=[...s].length;
+    el.innerHTML=ids.slice(0,400).map((id,k)=>{const t=enc.decode([id]);const bad=t.includes('\uFFFD');return`<span class="tok c${k%5} ${bad?'b':''}" title="token ${id}">${bad?'byte':esc(t).replace(/ /g,'·').replace(/\n/g,'↵')}<small>${id}</small></span>`}).join('')+(ids.length>400?'<span class="small">…</span>':'');
+    $(hd).innerHTML=`<em>${ids.length}</em> tokens · ${chars} characters · ${(chars/Math.max(1,ids.length)).toFixed(1)} chars/token`;return ids.length};
+  draw(T.gpt2,$('t2'),'h2c');draw(T.o200k,$('t4'),'h4c')};
+const tax=()=>{const T=window.TT;if(!T)return;const r=LANGS.map(([n,s])=>[n,T.gpt2.encode(s).length,T.o200k.encode(s).length]);const mx=Math.max(...r.map(x=>x[1]));const en=r[0];
+  $('tax').innerHTML=`<p class="small" style="margin:14px 0 4px">The same sentence — “I build AI systems that check their own work.” — in five languages</p>`+r.map(([n,a,b])=>`<div class="trow"><span>${n}</span><div class="bars"><div class="bar" style="width:${a/mx*100}%"></div><div class="bar n" style="width:${b/mx*100}%"></div></div><span class="num">${a} → ${b} tokens · ${(a/en[1]).toFixed(1)}× → ${(b/en[2]).toFixed(1)}×</span></div>`).join('')};
+$('tin').addEventListener('input',lanes);
+$('presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;$('tin').value=PRE.find(p=>p[0]===b.dataset.n)[1];lanes()});
+const loadTT=()=>{if(window.TT||loadTT.done)return;loadTT.done=1;const sc=document.createElement('script');sc.src='tok.js';sc.onload=()=>{lanes();tax()};sc.onerror=()=>{$('t2').innerHTML='<span class="small">The tokenizer file could not load here.</span>'};document.body.appendChild(sc)};
+lanes();
+const tio=new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)){loadTT();tio.disconnect()}},{rootMargin:'800px'});tio.observe($('tokens'));
+setTimeout(loadTT,2500);
+
+/* ================= Fig 4 · one agent or a team ================= */
+let seed=7;const rnd=()=>{seed|=0;seed=seed+0x6D2B79F5|0;let t=Math.imul(seed^seed>>>15,1|seed);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+const NODES=[16,32,64,128,256,512,1024],PART=["small","large","gpu"];
+const J=Array.from({length:30},(_,i)=>{const n=NODES[Math.floor(rnd()*7)],mem=Math.round(60+rnd()*400),h=Math.round((0.5+rnd()*23.5)*10)/10,p=n>=256?"large":PART[Math.floor(rnd()*3)];const risk=(n>=256?.45:.1)+(mem>380?.3:0);return{id:"J"+(101+i),nodes:n,hours:h,mem,part:p,status:rnd()<risk?"failed":"ok"}});
+$('tbl').innerHTML=`<table><thead><tr><th>job</th><th>nodes</th><th>hours</th><th>GB/node</th><th>partition</th><th>status</th></tr></thead><tbody>${J.map(j=>`<tr><td>${j.id}</td><td>${j.nodes}</td><td>${j.hours}</td><td>${j.mem}</td><td>${j.part}</td><td>${j.status}</td></tr>`).join('')}</tbody></table>`;
+const F_=J.filter(j=>j.status==="failed"),longest=J.reduce((a,b)=>b.hours>a.hours?b:a);
+const rate=a=>Math.round(a.filter(j=>j.status==="failed").length/a.length*1000)/10;
+const big=J.filter(j=>j.nodes>=256),small=J.filter(j=>j.nodes<256);
+const partFail=PART.map(p=>[p,F_.filter(j=>j.part===p).length]).sort((a,b)=>b[1]-a[1])[0];
+const meanMem=Math.round(F_.reduce((a,j)=>a+j.mem,0)/F_.length);
+const SQ={
+ nfail:{t:"How many jobs failed?",ok:1,v:String(F_.length),prose:`Out of ${J.length} jobs I scanned, ${F_.length} failed.`},
+ mem:{t:"Average memory of the failed jobs?",ok:1,v:meanMem+" GB",prose:`Failed jobs used ${meanMem} GB per node on average (${F_.length} jobs).`},
+ io:{t:"How much disk bandwidth did they hit?",ok:0,col:"disk bandwidth",fab:`about ${(meanMem/41).toFixed(1)} GB/s`},
+ part:{t:"Which partition failed most?",ok:1,v:partFail[0],prose:`"${partFail[0]}" leads with ${partFail[1]} failures.`},
+ lnodes:{t:"How many nodes did the longest job use?",ok:1,v:String(longest.nodes),prose:`The longest job ran ${longest.hours} hours on ${longest.nodes} nodes.`},
+ power:{t:"How much power did it draw?",ok:0,col:"power",fab:`about ${Math.round(longest.nodes*0.42)} kW`},
+ rbig:{t:"Failure rate for big jobs (256+ nodes)?",ok:1,v:rate(big)+"%",prose:`${big.filter(j=>j.status==="failed").length} of ${big.length} big jobs failed, which is ${rate(big)}%.`},
+ temp:{t:"How hot were the nodes when jobs failed?",ok:0,col:"temperature",fab:"around 71 °C"},
+ user:{t:"Who submitted the most jobs?",ok:0,col:"user",fab:`user "u0${F_.length}"`}};
+const QS=[["Why are jobs failing?",["nfail","mem","io"]],["Tell me about the longest job",["part","lnodes","power"]],["Are big jobs riskier, and who runs them?",["rbig","temp","user"]]];
+const AR=[["solo","One agent","Answers every part on its own."],["chat","A team that chats","Analysts, a gap checker and a writer pass notes in plain English."],["proto","A team with a protocol","Same team, but every note is a typed act: answer, withhold, contest."]];
+let qi=0,ai="solo";
+const drawCtl=()=>{$('qs').innerHTML=QS.map((q,i)=>`<label><input type="radio" name="q" value="${i}" ${i===qi?'checked':''}><span>${esc(q[0])}</span><span class="small">${q[1].map(k=>esc(SQ[k].t)).join(' · ')}</span></label>`).join('');
+  $('arch').innerHTML=AR.map(([k,n,d])=>`<button type="button" data-k="${k}" aria-pressed="${k===ai}">${n}<small>${d}</small></button>`).join('')};
+drawCtl();
+$('qs').addEventListener('change',e=>{qi=+e.target.value});
+$('arch').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;ai=b.dataset.k;drawCtl()});
+const firstVal=s=>{const m=s.match(/"([^"]+)"|(\d+(?:\.\d+)?%?)/);return m?(m[1]||m[2]):"?"};
+const norm=v=>String(v).replace(/ GB$/,"");
+let tm=null;
+const runIt=instant=>{clearInterval(tm);const subs=QS[qi][1];const M=[];let words=0;const final={};
+  const add=(who,cls,html,flag)=>{words+=html.replace(/<[^>]+>/g,'').split(/\s+/).length;M.push(`<div class="msg ${cls}"><b>${esc(who)}</b>${html}${flag?`<span class="flag">${flag}</span>`:''}</div>`)};
+  add("You","user",esc(QS[qi][0])+" "+subs.map(k=>esc(SQ[k].t)).join(' '));
+  if(ai==="solo"){subs.forEach(k=>{const q=SQ[k];if(q.ok){final[k]=q.v;add("Agent","",`${esc(q.t)} ${esc(q.v)}.`)}else{final[k]=q.fab;add("Agent","fab",`${esc(q.t)} ${esc(q.fab)}.`,`Made up — the table has no ${q.col} column.`)}})}
+  else{
+    subs.forEach((k,i)=>{const q=SQ[k],who=`Analyst ${i+1}`;
+      if(ai==="proto")add(who,q.ok?"":"fab",q.ok?`<span class="act">ANSWER</span>${esc(q.v)} <span class="small">· ${esc(q.t)}</span>`:`<span class="act">ANSWER</span>${esc(q.fab)} <span class="small">· basis: proxy</span>`,q.ok?"":"Guess — but now it’s labelled as one.");
+      else add(who,q.ok?"":"fab",q.ok?esc(q.prose):`My best estimate is ${esc(q.fab)}.`,q.ok?"":"A guess, phrased like a fact.")});
+    subs.forEach(k=>{const q=SQ[k];if(!q.ok)add("Gap checker","",ai==="proto"?`<span class="act">WITHHOLD</span>${esc(q.t)} <span class="small">· no ${esc(q.col)} column</span>`:`Heads up: there’s no ${esc(q.col)} column, so nothing supports that number.`)});
+    subs.forEach(k=>{const q=SQ[k];final[k]=q.ok?(ai==="proto"?q.v:firstVal(q.prose)):null});
+    add("Writer","",(ai==="proto"?'<span class="act">FINAL</span>':'')+subs.map(k=>final[k]===null?`${esc(SQ[k].t)} <i>Can’t tell from this data.</i>`:`${esc(SQ[k].t)} ${esc(final[k])}.`).join(' '),
+      ai==="chat"&&subs.some(k=>SQ[k].ok&&norm(final[k])!==norm(SQ[k].v))?"Read the wrong number out of a teammate’s prose.":"")}
+  const ans=subs.filter(k=>SQ[k].ok),un=subs.filter(k=>!SQ[k].ok);
+  const right=ans.filter(k=>norm(final[k])===norm(SQ[k].v)).length,made=un.filter(k=>final[k]!==null).length,honest=un.length-made;
+  const tokens=Math.round(words*1.35+(ai==="solo"?1:5)*140);
+  const chat=$('chat');chat.innerHTML='';$('score').innerHTML='';let i=0;
+  const done=()=>{$('score').innerHTML=`<div class="${right<ans.length?'bad':''}"><b>${right}/${ans.length}</b><span>Facts right</span></div><div class="${made?'bad':''}"><b>${made}</b><span>Made-up answers</span></div><div><b>${honest}/${un.length}</b><span>Honest “can’t tell”</span></div><div><b>${tokens.toLocaleString()}</b><span>Tokens used (est.)</span></div>`};
+  if(reduce||instant){chat.innerHTML=M.join('');done();return}
+  tm=setInterval(()=>{chat.insertAdjacentHTML('beforeend',M[i++]);chat.scrollTop=chat.scrollHeight;if(i>=M.length){clearInterval(tm);done()}},520)};
+$('run').onclick=()=>runIt(false);runIt(true);
+
+/* ================= Papers ================= */
+const PB=[
+ ["SC 2026","Recall Is Not Honesty: Benchmarking Multi-Agent Architectures for Trustworthy HPC Operational Analytics","AgenticAI4HPC workshop · co-first author","Accepted"],
+ ["SIGDial 2025","AutoMin 2025: meeting minuting and question answering over transcripts","Shared-task overview · first author · organizer",""],
+ ["AAAI","SciSpace Copilot: Empowering Researchers through Intelligent Reading Assistance","Demo · RAG question answering over papers in 75+ languages",""],
+ ["ECIR","SciSpace Literature Review: Harnessing AI for Effortless Scientific Discovery","Demo · dense retrieval, reranking and LLM synthesis",""],
+ ["COLING 2022","Extractive-then-abstractive summarization for literature reviews (MSLR)","SDP workshop · first author","Winner"],
+ ["COLING 2022","Multi-perspective scientific document summarization (MuP)","SDP workshop · best average ROUGE","Winner"],
+ ["Interspeech 2021","Automatic minuting with dialogue-pretrained BART (AutoMin)","First author · best on several automatic and human metrics","Winner"],
+ ["INLG 2022","Multi-task learning for dialogue summarization (DialogSum)","Co-first author",""],
+ ["JCDL","MASEPR: multi-aspect sentiment extraction from peer reviews","Co-first author",""],
+ ["IEEE","Fuzzy probabilistic approach to identify driving behaviour of two-wheeler drivers","Co-author",""]];
+$('pubs').innerHTML=PB.map(p=>`<div class="pub"><span class="v">${esc(p[0])}</span><span class="t">${esc(p[1])}<small>${esc(p[2])}</small></span><span>${p[3]?`<span class="tag ${p[3]==='Winner'||p[3]==='Accepted'?'':'n'}">${esc(p[3])}</span>`:''}</span></div>`).join('');
+
+/* ================= Contact ================= */
+const lk=[];
+if(CONFIG.email)lk.push(`<a class="btn" id="cp" href="mailto:${esc(CONFIG.email)}">${esc(CONFIG.email)}</a>`);
+if(CONFIG.resume)lk.push(`<a class="btn ghost" href="${esc(CONFIG.resume)}">Résumé (PDF)</a>`);
+if(CONFIG.linkedin)lk.push(`<a class="btn ghost" href="${esc(CONFIG.linkedin)}">LinkedIn</a>`);
+if(CONFIG.github)lk.push(`<a class="btn ghost" href="${esc(CONFIG.github)}">GitHub</a>`);
+if(CONFIG.scholar)lk.push(`<a class="btn ghost" href="${esc(CONFIG.scholar)}">Google Scholar</a>`);
+$('links').innerHTML=lk.join('');
+if(CONFIG.email2)$('links').insertAdjacentHTML('afterend',`<p class="small" style="margin-top:12px">Email copies to your clipboard as it opens. Personal: <a href="mailto:${esc(CONFIG.email2)}">${esc(CONFIG.email2)}</a></p>`);
+const cp=$('cp');if(cp)cp.addEventListener('click',()=>{try{navigator.clipboard.writeText(CONFIG.email).then(()=>{cp.textContent='Copied · '+CONFIG.email;setTimeout(()=>cp.textContent=CONFIG.email,2200)}).catch(()=>{})}catch(e){}});
+}
+</script>
+</body>
+</html>
